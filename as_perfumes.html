@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfume Shop</title>
+<style>
+    header{
+        background-image: url(https://images.pexels.com/photos/965989/pexels-photo-965989.jpeg?cs=srgb&dl=pexels-valeriya-965989.jpg&fm=jpg);
+        background-repeat: no-repeat;
+        background-size: cover;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-style: italic;
+        height: 500px;
+        justify-content: center;
+        align-items: center;
+        align-content: center;
+        font-weight: 900;
+        font-size: 50px;
+        color: #8e44ad;
+        text-align: center;
+    }
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 0;
+        padding: 0;
+    }
+    nav {
+        background-color: #732d91;
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 20px;
+        font-size: 1.1em;
+        transition: color 0.2s;
+    }
+
+    nav a:hover {
+        color: #ffd700;
+    }
+
+    #home-section {
+        padding: 30px 20px;
+        margin: 20px;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    #home-section h2 {
+        color: #8e44ad;
+        margin-bottom: 20px;
+        font-size: 2em;
+    }
+
+    .home-images {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .home-images img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* About Us Section */
+    .aboutus {
+        background-color: #ffffff;
+        padding: 30px 20px;
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .aboutus h2 {
+        color: #8e44ad;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 2em;
+    }
+
+    h2 {
+        color: #8e44ad;
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 2em;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+
+    .about-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .about-content p {
+        flex: 1 1 300px;
+        color: #555;
+        font-size: 1em;
+        line-height: 1.5;
+        min-width: 250px;
+    }
+
+    .about-content img {
+        flex: 1 1 250px;
+        width: 100%;
+        max-width: 300px;
+        border-radius: 10px;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .product-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        width: 200px;
+        text-align: center;
+        padding: 15px;
+        transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+        transform: scale(1.05);
+    }
+
+    .product-card img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    .product-card h3 {
+        margin: 10px 0 5px 0;
+    }
+
+    .product-card p {
+        color: #555;
+        margin: 5px 0 10px 0;
+    }
+
+    .product-card button {
+        background-color: #8e44ad;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+
+    .product-card button:hover {
+        background-color: #732d91;
+    }
+
+    #cart-message {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background-color: #27ae60;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 10px;
+        display: none;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    section {
+        scroll-margin-top: 100px;
+    }
+
+    #contact {
+        padding: 40px;
+        text-align: center;
+        background: #fff;
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    #contact h2 {
+        color: #8e44ad;
+        margin-bottom: 15px;
+    }
+</style>
+</head>
+<body>
+
+<header>A-S PERFUME COLLECTION</header>
+
+<nav>
+    <a href="#home-section">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home-section">
+    <h2>Welcome to Our Perfume Shop</h2>
+    <div class="home-images">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3wmGLjbvtV3tYG6ogxgzNY_qTNVdIFMZtJg&s" alt="Perfume 1">
+        <img src="https://www.yumnaz.com/cdn/shop/files/splash-perfume-price-in-pakistan-yumnaz_bf21da06-bd4c-4e3e-9395-9466f8eb40ba.jpg?v=1748528743" alt="Perfume 2">
+        <img src="https://nadperfume.com/wp-content/uploads/2024/10/61WytaD7-L-1000x1000.jpg" alt="Perfume 3">
+    </div>
+</section>
+
+<section id="about" class="aboutus">
+    <h2>About Us</h2>
+    <div class="about-content">
+        <p style="text-align: left;"> Welcome to our A-S Perfume collections, where fragrance meets elegance. We proudly offer a collection of premium perfumes designed to inspire confidence, delight senses, and leave a lasting impression wherever you go. Each fragrance in our collection is selected with great care to ensure exceptional quality, long-lasting aroma, and a unique character.
+Our passion lies in helping you express your personality through scent. Whether you prefer fresh, floral, woody, sweet, or oriental notes, we have a fragrance for every mood, every season, and every special occasion. From daily wear to memorable moments, our perfumes are crafted to complement your lifestyle.
+Discover your signature scent with us and let every fragrance tell your story. ✨🌸</p>
+        <img src="https://enemmall.com/cdn/shop/collections/a21867ef893b19cb063b8c7c908fa413.jpg?v=1720789082" alt="Perfume Image 1">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXFy9V2_3SIB8DfJjvgbbcJTtE-zd7rSr9aw&s" alt="Perfume Image 2">
+    </div>
+</section>
+
+<h2>PRODUCTS</h2>
+<section id="products" class="container">
+    <div class="product-card">
+        <img src="https://shahalami.pk/cdn/shop/files/Untitled-1_aa43382c-e8fe-4778-8511-d67d651c3240_510x@2x.progressive.png.jpg?v=1695283451" alt="Perfume 1">
+        <h3>Bombshell Victoria Secret</h3>
+        <p>$25</p>
+        <button onclick="addToCart('Bombshell Victoria Secret')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://madinagift.pk/cdn/shop/files/Ocean_Breeze_Inertia_Scents_Perfume_100_ml.jpg?v=1743271524" alt="Perfume 2">
+        <h3>Ocean Breeze</h3>
+        <p>$30</p>
+        <button onclick="addToCart('Ocean Breeze')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lmutrasa1z33f6" alt="Perfume 3">
+        <h3>Flower of Story</h3>
+        <p>$28</p>
+        <button onclick="addToCart('Flower of story')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://imgcdn.scentbird.com/_/rt:fill/w:3840/fq:jpg:85:avif:70:webp:85/bg:fff/f:jpg/cHJvZHVjdC9kZXNjL2V4dHJhL25vcm1hbC9pbWctMTk4OS0xNjMwNDM5MDE0Mjk5LmpwZw==" alt="Perfume 4">
+        <h3>Skylar</h3>
+        <p>$48</p>
+        <button onclick="addToCart('Skylar')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://cutish.pk/wp-content/uploads/2022/03/eyJidWNrZXQiOiAiaW5mbHVlbnN0ZXJfcHJvZHVjdGlvbiIsICJrZXkiOiAibWVkaWEvcGhvdG8vaW1hZ2UvODA2NDI0NzEtMl83cW1rMGh1LnBuZyIsICJlZGl0cyI6IHsicm90YXRlIjogbnVs.jpg" alt="Perfume 1">
+        <h3>Bombshell Victoria Secret</h3>
+        <p>$35</p>
+        <button onclick="addToCart('Bombshell Victoria Secret')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://beautypert.com/wp-content/uploads/2025/09/best-victoria-secret-perfumes-new-2.jpg" alt="Perfume 1">
+        <h3>Tease</h3>
+        <p>$30</p>
+        <button onclick="addToCart('Tease')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://us.junaidjamshed.com/cdn/shop/files/JananVanilla_2.jpg?v=1759837110" alt="Perfume 1">
+        <h3>Janan</h3>
+        <p>$20</p>
+        <button onclick="addToCart('Janan')">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://saeedghani.pk/cdn/shop/files/romancce.webp?v=1759667473" alt="Perfume 1">
+        <h3>Irresistable</h3>
+        <p>$30</p>
+        <button onclick="addToCart('Irresistable')">Add to Cart</button>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Mail us:<a href="mailto:ascollection@gmail.com" style="text-decoration: none; color: black;">ascollection@gmail.com</a></p>
+    <p>call us:<a href="tel:+923232514263" style="text-decoration: none; color: black;">+923232514263</a></p>
+    <p>Address: Sharah e faisal maju</p>
+    <a href="https://www.instagram.com/"><img src="https://www.svgrepo.com/show/424905/instagram-logo-facebook.svg" height="50px"></a>
+    <a href="https://web.facebook.com/"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAP2LxNRdF04uBOHUhBtLLqkm_SkHuNmokig&s" height="50px"></a>
+    <a href="https://web.whatsapp.com/"><img src="https://www.freeiconspng.com/uploads/whatsapp-black-logo-icon--24.png" height="50px"></a>
+</section>
+
+<div id="cart-message"></div>
+
+<script>
+function addToCart(productName) {
+    alert(productName + " added to cart");
+}
+</script>
+</body>
+</html>
